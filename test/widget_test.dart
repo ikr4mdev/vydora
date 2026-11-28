@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:vydora/app/config/app_constants.dart';
 import 'package:vydora/app/vydora_app.dart';
-import 'package:vydora/features/splash/presentation/screens/splash_screen.dart';
+import 'package:vydora/features/onboarding/presentation/screens/welcome_screen.dart';
 
 void main() {
-  testWidgets('VYDORA launches and displays the splash screen', (
+  testWidgets('VYDORA launches and displays the welcome screen', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const VydoraApp());
 
-    expect(find.byType(SplashScreen), findsOneWidget);
-    expect(find.text(AppConstants.splashStatus), findsOneWidget);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
+    expect(find.text('Your privacy. Your space.'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
   });
 }

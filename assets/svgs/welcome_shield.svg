@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="120"
+     height="130"
+     viewBox="0 0 120 130"
+     fill="none">
+
+  <defs>
+    <linearGradient
+        id="shieldGrad"
+        gradientUnits="userSpaceOnUse"
+        x1="10"
+        y1="10"
+        x2="110"
+        y2="120">
+      <stop offset="0%" stop-color="#363341" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#211E2B" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#14121E" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient
+        id="purpleGlow"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="0"
+        x2="120"
+        y2="120">
+      <stop offset="0%" stop-color="#D5BAFF"/>
+      <stop offset="100%" stop-color="#9A5BFE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Shield Base -->
+  <path
+      d="M60 8L104 26V68C104 94 85 116 60 122C35 116 16 94 16 68V26L60 8Z"
+      fill="url(#shieldGrad)"/>
+
+  <path
+      d="M60 8L104 26V68C104 94 85 116 60 122C35 116 16 94 16 68V26L60 8Z"
+      stroke="#48464B"
+      stroke-opacity="0.4"
+      stroke-width="1.5"/>
+
+  <!-- Nested Refractive Facet -->
+  <path
+      d="M60 18L94 32V66C94 87 79 104 60 110C41 104 26 87 26 66V32L60 18Z"
+      fill="#2B2835"
+      fill-opacity="0.6"/>
+
+  <!-- Stylized Vydora Chevron Glyph Core -->
+  <path
+      d="M38 46L60 78L82 46"
+      stroke="url(#purpleGlow)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="6.5"/>
+
+  <path
+      d="M48 48L60 66L72 48"
+      stroke="#CAC4D0"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="4.5"/>
+
+  <circle cx="60" cy="50" r="3.5" fill="#9A5BFE"/>
+
+  <!-- Micro Lock Shackle Glyph -->
+  <path
+      d="M54 94V90C54 86.6863 56.6863 84 60 84C63.3137 84 66 86.6863 66 90V94"
+      stroke="#D5BAFF"
+      stroke-linecap="round"
+      stroke-width="2"/>
+
+  <rect
+      x="52"
+      y="93"
+      width="16"
+      height="12"
+      rx="2"
+      fill="#9A5BFE"/>
+
+</svg>
