@@ -15,33 +15,29 @@ class AppCard extends StatelessWidget {
   });
 
   final Widget child;
-  final EdgeInsetsGeometry? padding;
+  final EdgeInsetsGeometry padding;
   final VoidCallback? onTap;
-  final Color? backgroundColor;
-  final BorderRadius? borderRadius;
+  final Color backgroundColor;
+  final BorderRadius borderRadius;
   final BoxBorder? border;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveRadius = borderRadius ?? AppRadius.lg;
-
     return Material(
       color: Colors.transparent,
+      borderRadius: borderRadius,
       clipBehavior: Clip.antiAlias,
-      borderRadius: effectiveRadius,
-
       child: Ink(
         decoration: BoxDecoration(
-          color: backgroundColor ?? AppColorScheme.surfaceContainer,
-          borderRadius: effectiveRadius,
+          color: backgroundColor,
+          borderRadius: borderRadius,
           border: border,
         ),
-
         child: InkWell(
           onTap: onTap,
-          borderRadius: effectiveRadius,
+          borderRadius: borderRadius,
           child: Padding(
-            padding: padding ?? AppSpacing.cardPadding,
+            padding: padding,
             child: child,
           ),
         ),

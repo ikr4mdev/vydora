@@ -38,11 +38,7 @@ class AppIconButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         disabledBackgroundColor: backgroundColor?.withValues(alpha: 0.12),
 
-        fixedSize: Size(effectiveButtonSize, effectiveButtonSize),
-        minimumSize: Size(
-          AppSizes.minimumTouchTarget,
-          AppSizes.minimumTouchTarget,
-        ),
+        fixedSize: Size.square(effectiveButtonSize),
 
         padding: EdgeInsets.zero,
         shape: const CircleBorder(),

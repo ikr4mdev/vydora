@@ -12,7 +12,9 @@ abstract final class AppSpacing {
   static const double xxl = 24;
   static const double xxxl = 32;
 
-  // Common padding
   static const EdgeInsets screenPadding = EdgeInsets.all(xxl);
+  static const EdgeInsets screenHorizontalPadding = EdgeInsets.symmetric(
+    horizontal: xl,
+  );
   static const EdgeInsets cardPadding = EdgeInsets.all(lg);
 }

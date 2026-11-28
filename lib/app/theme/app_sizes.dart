@@ -7,6 +7,7 @@ abstract final class AppSizes {
   static const double minimumTouchTarget = 48;
 
   // --- Icons ---
+  static const double iconXSmall = 12;
   static const double iconSmall = 16;
   static const double iconMedium = 20;
   static const double iconLarge = 24;
