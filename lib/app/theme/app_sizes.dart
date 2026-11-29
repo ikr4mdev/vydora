@@ -14,4 +14,7 @@ abstract final class AppSizes {
   static const double iconXLarge = 32;
 
   static const double loadingIndicator = 20;
+
+  // --- PIN Keypad ---
+  static const double keypadKeySize = 64;
 }
