@@ -12,12 +12,14 @@ class AppButton extends StatelessWidget {
     required this.onPressed,
     this.trailingIcon,
     this.isLoading = false,
+    this.iconSize,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? trailingIcon;
   final bool isLoading;
+  final double? iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -62,10 +64,16 @@ class AppButton extends StatelessWidget {
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(label, style: AppTypography.button),
+                  Text(
+                    label,
+                    style: AppTypography.button,
+                  ),
                   if (trailingIcon != null) ...[
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(trailingIcon, size: AppSizes.iconLarge),
+                    Icon(
+                      trailingIcon,
+                      size: iconSize ?? AppSizes.iconLarge,
+                    ),
                   ],
                 ],
               ),

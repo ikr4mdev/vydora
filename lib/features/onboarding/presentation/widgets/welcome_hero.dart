@@ -2,12 +2,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vydora/app/theme/app_color_scheme.dart';
 import 'package:vydora/app/theme/app_radius.dart';
+import 'package:vydora/app/theme/app_sizes.dart';
 import 'package:vydora/app/theme/app_typography.dart';
+import 'package:vydora/features/onboarding/presentation/constants/welcome_constants.dart';
 
 class WelcomeHero extends StatefulWidget {
   const WelcomeHero({super.key});
 
-  static const double _maxHeight = 256;
+  static const double _maxHeight = 300;
   static const double _aspectRatio = 4 / 3;
 
   @override
@@ -161,7 +163,7 @@ class _WelcomeHeroState extends State<WelcomeHero>
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'PRIVATE',
+                          WelcomeConstants.heroPrivateLabel,
                           style: AppTypography.label.copyWith(
                             color: AppColorScheme.tertiary,
                           ),
@@ -186,14 +188,15 @@ class _WelcomeHeroState extends State<WelcomeHero>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.lock_outline,
-                          size: 12,
+                          size: AppSizes.iconXSmall,
                           color: AppColorScheme.tertiary,
                         ),
+
                         const SizedBox(width: 6),
                         Text(
-                          'YOUR VAULT',
+                          WelcomeConstants.heroVaultLabel,
                           style: AppTypography.label.copyWith(
                             color: AppColorScheme.onSurface,
                           ),
@@ -202,14 +205,13 @@ class _WelcomeHeroState extends State<WelcomeHero>
                     ),
                   ),
                 ),
-
                 // logo
                 Center(
                   child: SizedBox(
                     width: 112,
                     height: 121,
                     child: SvgPicture.asset(
-                      "assets/svgs/welcome_shield.svg",
+                      WelcomeConstants.heroShieldAsset,
                       fit: BoxFit.contain,
                     ),
                   ),

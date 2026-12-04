@@ -17,4 +17,5 @@ abstract final class AppSpacing {
     horizontal: xl,
   );
   static const EdgeInsets cardPadding = EdgeInsets.all(lg);
+  static const EdgeInsets pillPadding = EdgeInsets.all(sm);
 }

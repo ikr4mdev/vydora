@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vydora/app/theme/app_color_scheme.dart';
 import 'package:vydora/app/theme/app_radius.dart';
+import 'package:vydora/app/theme/app_sizes.dart';
 import 'package:vydora/app/theme/app_spacing.dart';
 import 'package:vydora/app/theme/app_typography.dart';
 import 'package:vydora/core/widgets/app_card.dart';
@@ -24,69 +25,74 @@ class WelcomeFeatureCard extends StatelessWidget {
     return AppCard(
       child: Row(
         children: [
-          Container(
+          SizedBox(
             width: 48,
             height: 48,
-            decoration: BoxDecoration(
-              color: AppColorScheme.surfaceContainerHigh,
-              borderRadius: AppRadius.lg,
-            ),
-            child: ExcludeSemantics(
-              child: Icon(
-                icon,
-                color: AppColorScheme.tertiary,
-                size: 24,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppColorScheme.surfaceContainerHigh,
+                borderRadius: AppRadius.md,
+              ),
+              child: ExcludeSemantics(
+                child: Icon(
+                  icon,
+                  color: AppColorScheme.tertiary,
+                  size: AppSizes.iconLarge,
+                ),
               ),
             ),
           ),
           const SizedBox(width: AppSpacing.md),
+
           Expanded(
-            child: Stack(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Positioned(
-                  top: 0,
-                  right: 5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColorScheme.background,
-                      borderRadius: AppRadius.full,
-                    ),
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.label.copyWith(
-                        color: AppColorScheme.actionAccent,
-                      ),
-                    ),
-                  ),
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                Row(
                   children: [
-                    // title
-                    Text(
-                      title,
-                      style: AppTypography.headingSmall.copyWith(
-                        color: AppColorScheme.onSurface,
+                    Expanded(
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.headingSmall.copyWith(
+                          color: AppColorScheme.onSurface,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.xs),
-                    // description
-                    Text(
-                      description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.secondary.copyWith(
-                        color: AppColorScheme.onSurfaceVariant,
+                    const SizedBox(width: AppSpacing.xs),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 110),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColorScheme.surfaceContainerLowest,
+                          borderRadius: AppRadius.xsm,
+                        ),
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.pill.copyWith(
+                            color: AppColorScheme.tertiary,
+                          ),
+                        ),
                       ),
                     ),
                   ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.secondary.copyWith(
+                    color: AppColorScheme.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

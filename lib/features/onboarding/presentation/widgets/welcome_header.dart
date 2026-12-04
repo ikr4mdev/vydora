@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vydora/app/config/app_constants.dart';
 import 'package:vydora/app/theme/app_color_scheme.dart';
 import 'package:vydora/app/theme/app_radius.dart';
+import 'package:vydora/app/theme/app_sizes.dart';
 import 'package:vydora/app/theme/app_spacing.dart';
 import 'package:vydora/app/theme/app_typography.dart';
 import 'package:vydora/core/widgets/app_logo.dart';
+import 'package:vydora/features/onboarding/presentation/constants/welcome_constants.dart';
 
 class WelcomeHeader extends StatelessWidget {
   const WelcomeHeader({super.key, required this.onSkip});
@@ -18,36 +20,33 @@ class WelcomeHeader extends StatelessWidget {
 
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 32,
-              height: 32,
+              width: AppSizes.iconXLarge,
+              height: AppSizes.iconXLarge,
               decoration: BoxDecoration(
                 color: AppColorScheme.surfaceContainerHigh,
-                borderRadius: AppRadius.sm,
+                borderRadius: AppRadius.xsm,
               ),
-              child: Center(
-                child: const AppLogo(logoSize: 22),
+              child: const Center(
+                child: AppLogo(logoSize: AppSizes.iconMedium + 2),
               ),
             ),
-            const SizedBox(
-              width: AppSpacing.sm,
-            ),
+            const SizedBox(width: AppSpacing.sm),
             Text(
               AppConstants.appName,
-              style: AppTypography.headingSmall.copyWith(
+              style: AppTypography.headingMedium.copyWith(
                 letterSpacing: 1,
+                fontWeight: FontWeight.w800,
               ),
             ),
           ],
         ),
-
         TextButton(
           onPressed: onSkip,
           child: Text(
-            "Skip",
+            WelcomeConstants.skip,
             style: AppTypography.button,
           ),
         ),

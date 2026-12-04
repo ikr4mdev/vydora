@@ -66,5 +66,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSFaceIDUsageDescription</key>
+	<string>VYDORA uses Face ID to let you unlock your private vault securely without entering your PIN.</string>
 </dict>
 </plist>

@@ -3,6 +3,7 @@ import 'package:vydora/app/theme/app_color_scheme.dart';
 import 'package:vydora/app/theme/app_radius.dart';
 import 'package:vydora/app/theme/app_spacing.dart';
 import 'package:vydora/app/theme/app_typography.dart';
+import 'package:vydora/features/onboarding/presentation/constants/welcome_constants.dart';
 
 class WelcomeIntro extends StatelessWidget {
   const WelcomeIntro({super.key});
@@ -19,31 +20,27 @@ class WelcomeIntro extends StatelessWidget {
             vertical: 5,
           ),
           decoration: BoxDecoration(
-            color: AppColorScheme.surfaceContainerLowest,
+            color: AppColorScheme.onPrimary,
             borderRadius: AppRadius.sm,
           ),
           child: Text(
-            "PRIVACY FIRST",
-            style: AppTypography.label.copyWith(
+            WelcomeConstants.introEyebrow,
+            style: AppTypography.pill.copyWith(
               color: AppColorScheme.tertiary,
             ),
           ),
         ),
-        const SizedBox(
-          height: AppSpacing.xs,
-        ),
+        const SizedBox(height: AppSpacing.xs),
         Text(
-          'Your privacy. Your space.',
-          style: AppTypography.headingLarge.copyWith(
+          WelcomeConstants.introTitle,
+          style: AppTypography.headingMedium.copyWith(
             color: AppColorScheme.onSurface,
           ),
         ),
-        const SizedBox(
-          height: AppSpacing.xs,
-        ),
+        const SizedBox(height: AppSpacing.xs),
         Text(
-          'A dedicated space for your photos, videos, and documents. Keep the files that matter organized in your personal vault.',
-          style: AppTypography.body.copyWith(
+          WelcomeConstants.introDescription,
+          style: AppTypography.secondary.copyWith(
             color: AppColorScheme.onSurfaceVariant,
           ),
         ),
