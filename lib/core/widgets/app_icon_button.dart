@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vydora/app/theme/app_color_scheme.dart';
+import 'package:vydora/app/theme/app_radius.dart';
 import 'package:vydora/app/theme/app_sizes.dart';
 
 class AppIconButton extends StatelessWidget {
@@ -12,6 +13,7 @@ class AppIconButton extends StatelessWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.tooltip,
+    this.circle = true,
   });
 
   final IconData icon;
@@ -21,12 +23,10 @@ class AppIconButton extends StatelessWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final String? tooltip;
+  final bool circle;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveButtonSize = buttonSize < AppSizes.minimumTouchTarget
-        ? AppSizes.minimumTouchTarget
-        : buttonSize;
     return IconButton(
       onPressed: onPressed,
       tooltip: tooltip,
@@ -38,10 +38,12 @@ class AppIconButton extends StatelessWidget {
         backgroundColor: backgroundColor,
         disabledBackgroundColor: backgroundColor?.withValues(alpha: 0.12),
 
-        fixedSize: Size.square(effectiveButtonSize),
+        fixedSize: Size.square(buttonSize),
 
         padding: EdgeInsets.zero,
-        shape: const CircleBorder(),
+        shape: circle
+            ? CircleBorder()
+            : RoundedRectangleBorder(borderRadius: AppRadius.sm),
       ),
     );
   }
