@@ -3,6 +3,8 @@ abstract final class AppSizes {
 
   // --- Buttons ---
   static const double buttonHeight = 52;
+  static const double sButtonHeight = 40;
+
   //
   static const double minimumTouchTarget = 48;
 
