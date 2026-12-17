@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:vydora/features/browser/presentation/bloc/browser/browser_cubit.dart';
 import 'package:vydora/features/onboarding/data/repositories/biometric/biometric_repository_impl.dart';
 import 'package:vydora/features/onboarding/data/services/biometric/biometric_service.dart';
 import 'package:vydora/features/onboarding/data/services/biometric/biometric_service_impl.dart';
@@ -7,11 +8,15 @@ import 'package:vydora/features/onboarding/domain/usecases/authenticate_with_bio
 import 'package:vydora/features/onboarding/domain/usecases/cancel_biometric_authentication.dart';
 import 'package:vydora/features/onboarding/domain/usecases/check_biometric_availability.dart';
 import 'package:vydora/features/onboarding/presentation/cubit/biometric/biometric_cubit.dart';
+import 'package:vydora/features/browser/presentation/bloc/bookmarks/bookmarks_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
 void setupDependencies() {
   setupBiometricDependencies();
+
+  // Browsers
+  setupBrowserDependencies();
 }
 
 void setupBiometricDependencies() {
@@ -52,4 +57,9 @@ void setupBiometricDependencies() {
           getIt<CancelBiometricAuthenticationUseCase>(),
     ),
   );
+}
+
+void setupBrowserDependencies() {
+  getIt.registerFactory<BrowserCubit>(() => BrowserCubit());
+  getIt.registerLazySingleton<BookmarksCubit>(() => BookmarksCubit());
 }

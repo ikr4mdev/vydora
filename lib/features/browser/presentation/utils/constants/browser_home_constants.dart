@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vydora/features/browser/presentation/models/browser_bookmark.dart';
 import 'package:vydora/features/browser/presentation/models/browser_history_item.dart';
 import 'package:vydora/features/browser/presentation/models/browser_shortcut.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
@@ -59,25 +58,7 @@ abstract final class BrowserHomeConstants {
   static const String addBookmarkLabel = 'Add Bookmark';
   static const String viewAllBookmarks = 'View All';
 
-  static const List<BrowserBookmark> bookmarks = [
-    BrowserBookmark(
-      title: "YouTube",
-      url: "https://www.youtube.com",
-      faviconUrl: "https://www.youtube.com/favicon.ico",
-    ),
-    BrowserBookmark(
-      title: "Google",
-      url: "https://www.google.com",
-      faviconUrl: "https://www.google.com/favicon.ico",
-    ),
-    BrowserBookmark(
-      title: "GitHub",
-      url: "https://github.com",
-      faviconUrl: "https://github.com/favicon.ico",
-    ),
-  ];
-
-  //
+  // BrowserHistoryTitle
 
   static const String browserHistoryTitle = 'Recently Visited';
 

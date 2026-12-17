@@ -11,43 +11,49 @@ import 'package:vydora/core/widgets/network_image_states.dart';
 import 'package:vydora/features/browser/presentation/models/browser_bookmark.dart';
 import 'package:vydora/features/browser/presentation/utils/constants/browser_home_constants.dart';
 import 'package:vydora/features/browser/presentation/widgets/browser_home/browser_home_header.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vydora/features/browser/presentation/bloc/bookmarks/bookmarks_cubit.dart';
+import 'package:vydora/features/browser/presentation/bloc/bookmarks/bookmarks_state.dart';
 
 class BrowserBookmarks extends StatelessWidget {
   const BrowserBookmarks({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final bookmarks = BrowserHomeConstants.bookmarks;
-    final visibleBookmarkCount = bookmarks.length.clamp(
-      0,
-      BrowserHomeConstants.maxBookmarks,
-    );
+    return BlocBuilder<BookmarksCubit, BookmarksState>(
+      builder: (context, state) {
+        final bookmarks = state.bookmarks
+            .take(BrowserHomeConstants.maxBookmarks)
+            .toList();
 
-    return Column(
-      children: [
-        const BrowserHomeHeader(
-          title: BrowserHomeConstants.bookmarksTitle,
-        ),
-        const SizedBox(height: AppSpacing.md),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: AppSpacing.sm,
-            crossAxisSpacing: AppSpacing.sm,
-            childAspectRatio: 10 / 4,
-          ),
-          itemCount: visibleBookmarkCount + 1,
-          itemBuilder: (context, index) {
-            if (index < visibleBookmarkCount) {
-              return _BookmarksCard(bookmark: bookmarks[index]);
-            }
+        return Column(
+          children: [
+            BrowserHomeHeader(
+              title: BrowserHomeConstants.bookmarksTitle,
+              onViewAll: () {},
+            ),
+            const SizedBox(height: AppSpacing.md),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: AppSpacing.sm,
+                crossAxisSpacing: AppSpacing.sm,
+                childAspectRatio: 10 / 4,
+              ),
+              itemCount: bookmarks.length + 1,
+              itemBuilder: (context, index) {
+                if (index < bookmarks.length) {
+                  return _BookmarksCard(bookmark: bookmarks[index]);
+                }
 
-            return const _AddMoreBookmarksCard();
-          },
-        ),
-      ],
+                return const _AddMoreBookmarksCard();
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -124,7 +130,7 @@ class _BookmarkTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppCard(
       padding: const EdgeInsets.all(AppSpacing.md),
-      backgroundColor: AppColorScheme.surfaceContainer,
+      backgroundColor: backgroundColor,
       border: BoxBorder.all(width: 1, color: AppColorScheme.outlineVariant),
       borderRadius: AppRadius.md,
       child: Row(

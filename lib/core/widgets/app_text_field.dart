@@ -10,11 +10,13 @@ class AppTextField extends StatelessWidget {
     this.hint,
     this.prefixIcon,
     this.suffixIcon,
+    this.onSuffixIconPressed,
     this.obscureText = false,
     this.keyboardType = TextInputType.text,
     this.onChanged,
     this.enabled = true,
     this.errorText,
+    this.onSubmitted,
   });
 
   final TextEditingController? controller;
@@ -22,11 +24,13 @@ class AppTextField extends StatelessWidget {
   final String? hint;
   final IconData? prefixIcon;
   final IconData? suffixIcon;
+  final VoidCallback? onSuffixIconPressed;
   final bool obscureText;
   final TextInputType keyboardType;
   final ValueChanged<String>? onChanged;
   final bool enabled;
   final String? errorText;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,7 @@ class AppTextField extends StatelessWidget {
       obscureText: obscureText,
       onChanged: onChanged,
       enabled: enabled,
-
+      onSubmitted: onSubmitted,
       style: AppTypography.body,
       decoration: InputDecoration(
         label: label == null ? null : Text(label!),
@@ -44,11 +48,25 @@ class AppTextField extends StatelessWidget {
         prefixIcon: prefixIcon == null
             ? null
             : Icon(prefixIcon, size: AppSizes.iconMedium),
-        suffixIcon: suffixIcon == null
-            ? null
-            : Icon(suffixIcon, size: AppSizes.iconMedium),
+        suffixIcon: _buildSuffixIcon(),
         errorText: errorText,
       ),
+    );
+  }
+
+  Widget? _buildSuffixIcon() {
+    if (suffixIcon == null) return null;
+
+    final icon = Icon(suffixIcon, size: AppSizes.iconMedium);
+
+    if (onSuffixIconPressed == null) return icon;
+
+    return IconButton(
+      icon: icon,
+      onPressed: onSuffixIconPressed,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints(),
+      tooltip: null,
     );
   }
 }

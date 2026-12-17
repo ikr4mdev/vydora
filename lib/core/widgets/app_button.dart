@@ -13,6 +13,8 @@ class AppButton extends StatelessWidget {
     this.trailingIcon,
     this.isLoading = false,
     this.iconSize,
+    this.backgroundColor = AppColorScheme.actionAccent,
+    this.foregroundColor = AppColorScheme.onPrimary,
   });
 
   final String label;
@@ -20,6 +22,8 @@ class AppButton extends StatelessWidget {
   final IconData? trailingIcon;
   final bool isLoading;
   final double? iconSize;
+  final Color? backgroundColor;
+  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -35,14 +39,14 @@ class AppButton extends StatelessWidget {
             if (states.contains(WidgetState.disabled)) {
               return AppColorScheme.surfaceContainerHigh;
             }
-            return AppColorScheme.actionAccent;
+            return backgroundColor;
           }),
           // Apply the same logic for text and icons
           foregroundColor: WidgetStateProperty.resolveWith((states) {
             if (states.contains(WidgetState.disabled)) {
               return AppColorScheme.onSurfaceVariant;
             }
-            return AppColorScheme.onPrimary;
+            return foregroundColor;
           }),
           elevation: const WidgetStatePropertyAll(0),
           shape: WidgetStatePropertyAll(

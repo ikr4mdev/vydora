@@ -6,9 +6,10 @@ import 'package:vydora/app/theme/app_typography.dart';
 import 'package:vydora/features/browser/presentation/utils/constants/browser_home_constants.dart';
 
 class BrowserHomeHeader extends StatelessWidget {
-  const BrowserHomeHeader({super.key, required this.title});
+  const BrowserHomeHeader({super.key, required this.title, this.onViewAll});
 
   final String title;
+  final VoidCallback? onViewAll;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class BrowserHomeHeader extends StatelessWidget {
           ),
         ),
         TextButton(
-          onPressed: () {},
+          onPressed: onViewAll,
           child: Row(
             children: [
               Text(

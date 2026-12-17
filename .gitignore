@@ -63,3 +63,12 @@ app.*.map.json
 # iOS generated configuration
 /ios/Flutter/Generated.xcconfig
 /ios/Flutter/flutter_export_environment.sh
+
+# IDE
+.vscode/
+
+# Android generated files
+/android/build/
+
+# Local diagnostic files
+gradle-error.txt

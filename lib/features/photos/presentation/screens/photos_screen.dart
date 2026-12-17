@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vydora/app/theme/app_color_scheme.dart';
 import 'package:vydora/app/theme/app_spacing.dart';
-import 'package:vydora/core/widgets/app_divider.dart';
+import 'package:vydora/core/widgets/app_empty_state.dart';
+import 'package:vydora/core/widgets/app_media_header.dart';
+import 'package:vydora/core/widgets/app_media_selection_bar.dart';
 import 'package:vydora/features/photos/data/mock/photos_mock_data.dart';
 import 'package:vydora/features/photos/domain/entities/photo_item.dart';
 import 'package:vydora/features/photos/presentation/screens/photo_viewer_screen.dart';
 import 'package:vydora/features/photos/presentation/utils/photo_timeline_grouper.dart';
-import 'package:vydora/features/photos/presentation/widgets/empty_container.dart';
 import 'package:vydora/features/photos/presentation/widgets/photo_date_section.dart';
 import 'package:vydora/features/photos/presentation/widgets/photo_grid.dart';
-import 'package:vydora/features/photos/presentation/widgets/photo_selection_bar.dart';
-import 'package:vydora/features/photos/presentation/widgets/photos_header.dart';
 
 class PhotosScreen extends StatefulWidget {
   const PhotosScreen({super.key});
@@ -70,24 +68,27 @@ class _PhotosScreenState extends State<PhotosScreen> {
                 physics: const BouncingScrollPhysics(),
                 slivers: [
                   SliverToBoxAdapter(
-                    child: PhotosHeader(
+                    child: AppMediaHeader(
+                      title: 'Photos',
+                      selectedCount: _selectedPhotoIds.length,
                       isSelectionMode: _isSelectionMode,
+                      canSelect: true,
                       onBackPressed: () {},
                       onSelectPressed: _toggleSelectionMode,
                       onImportPressed: () {},
-                    ),
-                  ),
-                  const SliverToBoxAdapter(
-                    child: AppDivider(
-                      color: AppColorScheme.outlineVariant,
-                      thickness: 0.5,
                     ),
                   ),
 
                   if (groups.isEmpty) ...[
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: const EmptyContainer(),
+                      child: AppEmptyState(
+                        icon: Icons.videocam,
+                        title: "No videos yet",
+                        description: "Imported videos will be encrypted locally and appear here.",
+                        actionLabel: "Import Video",
+                        onActionPressed: () {},
+                      ),
                     ),
                   ],
 
@@ -123,11 +124,10 @@ class _PhotosScreenState extends State<PhotosScreen> {
       ),
 
       bottomNavigationBar: _selectedPhotoIds.isNotEmpty
-          ? SafeArea(
-              top: false,
-              child: PhotoSelectionBar(
-                selectedCount: _selectedPhotoIds.length,
-              ),
+          ? AppMediaSelectionBar(
+              onExportPressed: () {},
+              onAddToAlbumPressed: () {},
+              onDeletePressed: () {},
             )
           : null,
     );

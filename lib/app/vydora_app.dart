@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vydora/app/config/app_constants.dart';
 import 'package:vydora/app/theme/app_theme.dart';
-import 'package:vydora/features/photos/presentation/screens/photos_screen.dart';
+import 'package:vydora/features/browser/presentation/flow/browser_flow.dart';
 
 class VydoraApp extends StatelessWidget {
   const VydoraApp({super.key});
@@ -12,7 +12,7 @@ class VydoraApp extends StatelessWidget {
       title: AppConstants.appName,
       theme: AppTheme.dark,
       themeMode: ThemeMode.dark,
-      home: const PhotosScreen(),
+      home: const BrowserFlow(),
     );
   }
 }
