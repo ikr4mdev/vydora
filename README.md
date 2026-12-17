@@ -2,7 +2,7 @@
 
 **Your privacy. Your space.**
 
-VYDORA is a privacy-focused mobile vault application built with Flutter. It aims to provide a private and organized space for managing personal files, including photos, videos, and other content, alongside a private in-app browsing experience.
+VYDORA is a privacy-focused mobile vault application built with Flutter for Android and iOS. It aims to provide a private and organized space for managing personal files, including photos, videos, and other content, alongside a private in-app browsing experience.
 
 The application is currently under development, with its core interface, biometric authentication flow, media browsing interfaces, and private browser being built incrementally.
 
